@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digitale Absenzenliste – Wireframe-Vorlage</title>
+    <style>
+        :root {
+            --red-deep: #7A1F2B;
+            --red-accent: #B3242F;
+            --red-soft: #F4E3E3;
+            --bg: #F6F3F1;
+            --surface: #FFFFFF;
+            --ink: #2B2222;
+            --muted: #8A7A78;
+            --line: #E4DAD8;
+            --grey-bg: #EFEAE9;
+            --green-bg: #E2EFE4;
+            --green-ink: #2F7A3F;
+            --red-bg: #F8E1E1;
+            --red-ink: #B3242F;
+            --yellow-bg: #FBF1D9;
+            --yellow-ink: #B8860B;
+            --radius: 4px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI",Arial,Helvetica,sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+        }
+
+        header {
+            background: var(--surface);
+            border-bottom: 2px solid var(--red-deep);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 28px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-slot {
+            border: 1px dashed var(--red-accent);
+            color: var(--red-accent);
+            font-family: Georgia,"Times New Roman",serif;
+            font-style: italic;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 6px 14px;
+            border-radius: var(--radius);
+        }
+
+        .brand h1 {
+            font-size: 17px;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .session-box {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .who {
+            font-size: 13px;
+            color: var(--muted);
+            text-align: right;
+        }
+
+            .who strong {
+                color: var(--ink);
+                display: block;
+                font-size: 14px;
+            }
+
+        .btn {
+            background: var(--red-deep);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius);
+            padding: 9px 16px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+            .btn:hover {
+                background: var(--red-accent);
+            }
+
+            .btn.secondary {
+                background: var(--surface);
+                color: var(--red-deep);
+                border: 1px solid var(--red-deep);
+            }
+
+                .btn.secondary:hover {
+                    background: var(--red-soft);
+                }
+
+            .btn.small {
+                padding: 5px 11px;
+                font-size: 12px;
+            }
+
+            .btn.ghost {
+                background: none;
+                border: none;
+                color: var(--muted);
+                text-decoration: underline;
+                padding: 0;
+                cursor: pointer;
+                font-size: 13px;
+            }
+
+        main {
+            max-width: 1020px;
+            margin: 22px auto;
+            padding: 0 20px 60px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--line);
+        }
+
+            .tabs button {
+                background: none;
+                border: none;
+                padding: 10px 16px;
+                font-size: 14px;
+                cursor: pointer;
+                color: var(--muted);
+                border-bottom: 2px solid transparent;
+            }
+
+                .tabs button.active {
+                    color: var(--red-deep);
+                    border-bottom: 2px solid var(--red-deep);
+                    font-weight: 600;
+                }
+
+        .breadcrumb {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+            .breadcrumb a {
+                color: var(--red-deep);
+                cursor: pointer;
+                text-decoration: none;
+            }
+
+                .breadcrumb a:hover {
+                    text-decoration: underline;
+                }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 600;
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid var(--line);
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        tr.row-clickable {
+            cursor: pointer;
+        }
+
+            tr.row-clickable:hover {
+                background: var(--red-soft);
+            }
+
+        .pill {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+            .pill.black {
+                color: var(--ink);
+                background: var(--grey-bg);
+            }
+
+            .pill.yellow {
+                color: var(--yellow-ink);
+                background: var(--yellow-bg);
+            }
+
+            .pill.red {
+                color: var(--red-ink);
+                background: var(--red-bg);
+            }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 9px;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+
+        .tag-Offen {
+            background: var(--grey-bg);
+            color: var(--muted);
+        }
+
+        .tag-Entschuldigt {
+            background: var(--green-bg);
+            color: var(--green-ink);
+        }
+
+        .tag-Unentschuldigt {
+            background: var(--red-bg);
+            color: var(--red-ink);
+        }
+
+        .tag-Eingereicht {
+            background: var(--yellow-bg);
+            color: var(--yellow-ink);
+        }
+
+        .tag-Akzeptiert {
+            background: var(--green-bg);
+            color: var(--green-ink);
+        }
+
+        .tag-Abgelehnt {
+            background: var(--red-bg);
+            color: var(--red-ink);
+        }
+
+        .tag-none {
+            background: var(--grey-bg);
+            color: var(--muted);
+        }
+
+        h2 {
+            font-size: 16px;
+            margin: 0 0 14px;
+        }
+
+        h3 {
+            font-size: 14px;
+            margin: 0 0 10px;
+            color: var(--red-deep);
+        }
+
+        .field {
+            margin-bottom: 12px;
+        }
+
+            .field label {
+                display: block;
+                font-size: 12px;
+                color: var(--muted);
+                margin-bottom: 4px;
+            }
+
+            .field input, .field select, .field textarea {
+                width: 100%;
+                padding: 8px 10px;
+                border: 1px solid var(--line);
+                border-radius: var(--radius);
+                font-size: 14px;
+                font-family: inherit;
+                background: #fff;
+            }
+
+                .field input[readonly], .field-readonly {
+                    background: var(--grey-bg);
+                    color: var(--muted);
+                }
+
+        .field-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+            .field-row .field {
+                flex: 1;
+                min-width: 180px;
+            }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px 24px;
+            margin-bottom: 18px;
+        }
+
+            .info-grid div span {
+                display: block;
+                font-size: 12px;
+                color: var(--muted);
+                margin-bottom: 2px;
+            }
+
+            .info-grid div strong {
+                font-size: 15px;
+                font-weight: 600;
+            }
+
+        .note {
+            background: var(--red-soft);
+            border: 1px solid var(--red-accent);
+            border-radius: var(--radius);
+            padding: 10px 14px;
+            font-size: 13px;
+            color: var(--red-deep);
+            margin-bottom: 16px;
+        }
+
+            .note.grey {
+                background: var(--grey-bg);
+                border-color: var(--line);
+                color: var(--muted);
+            }
+
+        .empty {
+            color: var(--muted);
+            font-size: 13px;
+            padding: 14px 0;
+        }
+
+        .filelist {
+            list-style: none;
+            margin: 0 0 14px;
+            padding: 0;
+        }
+
+            .filelist li {
+                font-size: 13px;
+                padding: 6px 10px;
+                background: var(--grey-bg);
+                border-radius: var(--radius);
+                margin-bottom: 6px;
+                display: inline-block;
+                margin-right: 8px;
+            }
+
+                .filelist li a {
+                    color: var(--red-deep);
+                    text-decoration: underline;
+                    cursor: pointer;
+                }
+
+        .actions-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+
+        .login-wrap {
+            max-width: 400px;
+            margin: 60px auto;
+        }
+
+        .bell-wrap {
+            position: relative;
+        }
+
+        .bell {
+            background: none;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 7px 12px;
+            font-size: 13px;
+            cursor: pointer;
+            color: var(--red-deep);
+        }
+
+            .bell .count {
+                background: var(--red-accent);
+                color: #fff;
+                border-radius: 10px;
+                padding: 0 6px;
+                font-size: 11px;
+                margin-left: 5px;
+            }
+
+        .notif-panel {
+            position: absolute;
+            right: 0;
+            top: 38px;
+            width: 300px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: 0 6px 18px rgba(0,0,0,.12);
+            z-index: 20;
+            padding: 10px;
+            display: none;
+        }
+
+            .notif-panel.open {
+                display: block;
+            }
+
+        .notif-item {
+            font-size: 12.5px;
+            padding: 8px 6px;
+            border-bottom: 1px solid var(--line);
+        }
+
+            .notif-item:last-child {
+                border-bottom: none;
+            }
+
+            .notif-item .d {
+                color: var(--muted);
+                font-size: 11px;
+            }
+
+        select[multiple] {
+            height: auto;
+        }
+
+        .logo-slot img {
+            width: auto;
+            height: 30px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+    <header id="app-header"></header>
+    <main id="app-main"></main>
+
+    <script>
+        /* ================= DATENMODELL (Demo-Daten für die Vorlage) ================= */
+        let idc = 1000;
+        const nid = (p) => p + (idc++);
+
+        const SUBJECTS = ["Informatik", "Mathematik", "Deutsch", "Englisch", "ABU"];
+        const TEACHERS_DEMO = [{ id: 't1', name: 'R. Bäder' }];
+
+        let classes = [
+            { id: 'c1', name: 'INF21a' },
+            { id: 'c2', name: 'INF21b' },
+        ];
+
+        let students = [
+            { id: 's1', classId: 'c1', vorname: 'Lena', nachname: 'Fischer', adresse: 'Musterstrasse 1, 6000 Luzern', telefon: '079 123 45 67', email: 'lena.fischer@bene-edu.ch', verspaetungen: 2 },
+            { id: 's2', classId: 'c1', vorname: 'Jonas', nachname: 'Huber', adresse: 'Beispielweg 4, 6003 Luzern', telefon: '078 234 56 78', email: 'jonas.huber@bene-edu.ch', verspaetungen: 0 },
+            { id: 's3', classId: 'c2', vorname: 'Mia', nachname: 'Steiner', adresse: 'Seestrasse 9, 6004 Luzern', telefon: '076 345 67 89', email: 'mia.steiner@bene-edu.ch', verspaetungen: 5 },
+        ];
+
+        let absences = [
+            { id: 'a1', studentId: 's1', datum: '2026-08-18', lektionen: '1–2', fach: 'Informatik', status: 'Unentschuldigt' },
+            { id: 'a2', studentId: 's1', datum: '2026-08-25', lektionen: '3–4', fach: 'Mathematik', status: 'Offen' },
+            { id: 'a3', studentId: 's2', datum: '2026-08-20', lektionen: '5–6', fach: 'Deutsch', status: 'Entschuldigt' },
+        ];
+        for (let i = 0; i < 12; i++) {
+            absences.push({ id: nid('a'), studentId: 's3', datum: '2026-08-' + (String(4 + i).padStart(2, '0')), lektionen: '1–2', fach: SUBJECTS[i % SUBJECTS.length], status: i % 5 === 0 ? 'Entschuldigt' : 'Unentschuldigt' });
+        }
+
+        // eingereichte Absenzmeldungen der Schüler ("Absenz melden")
+        let requests = [
+            { id: 'r1', studentId: 's1', datum: '2026-09-10', lektionen: '1–4', fach: 'Informatik', kategorie: 'Arzttermin', betreff: 'Kontrolltermin', begruendung: 'Ich habe einen Kontrolltermin beim Zahnarzt und kann daher nicht am Unterricht teilnehmen.', anlagen: ['Terminbestaetigung.pdf'], status: 'Eingereicht', ablehnungsgrund: null },
+        ];
+
+        // Appeals gegen bestehende Absenzen
+        let appeals = [
+            { id: 'ap1', studentId: 's1', absenceId: 'a1', betreff: 'Zugverspätung', begruendung: 'Der Zug hatte an diesem Tag über 30 Minuten Verspätung. Ich habe einen Screenshot der SBB-Meldung angehängt.', anlagen: ['sbb_meldung.png'], status: 'Eingereicht', ablehnungsgrund: null },
+        ];
+
+        // Benachrichtigungen (simulieren E-Mails) pro Schüler
+        let notifications = { s1: [], s2: [], s3: [] };
+        function notify(studentId, text) {
+            notifications[studentId].unshift({ text, date: new Date().toLocaleDateString('de-CH'), read: false });
+        }
+
+        /* ================= APP-STATE ================= */
+        let state = {
+            loggedIn: false, role: null, userId: null,
+            teacherTab: 'classes',            // classes | requests | appeals
+            teacherView: { level: 'classes', classId: null, studentId: null, absenceId: null, formMode: null },
+            studentView: { level: 'home' },
+            notifOpen: false,
+        };
+
+        function resetToTeacherHome() { state.teacherTab = 'classes'; state.teacherView = { level: 'classes' }; }
+
+        /* ================= HELPERS ================= */
+        function studentById(id) { return students.find(s => s.id === id); }
+        function classById(id) { return classes.find(c => c.id === id); }
+        function absenceById(id) { return absences.find(a => a.id === id); }
+        function absencesOf(studentId) { return absences.filter(a => a.studentId === studentId); }
+        function requestsOf(studentId) { return requests.filter(r => r.studentId === studentId); }
+        function appealsOf(studentId) { return appeals.filter(a => a.studentId === studentId); }
+        function countColor(count) { if (count > 15) return 'red'; if (count >= 10) return 'yellow'; return 'black'; }
+        function tag(status) { return `<span class="tag tag-${status.replace(' ', '')}">${status}</span>`; }
+        function appealTag(absenceId, studentId) {
+            const ap = appeals.find(a => a.absenceId === absenceId && a.studentId === studentId);
+            if (!ap) return `<span class="tag tag-none">–</span>`;
+            return tag(ap.status);
+        }
+        function esc(s) { return (s || '').toString().replace(/</g, '&lt;'); }
+
+        /* ================= RENDER: HEADER ================= */
+        function renderHeader() {
+            const h = document.getElementById('app-header');
+            if (!state.loggedIn) {
+                h.innerHTML = `
+              <div class="brand">
+                <div class="logo-slot">
+                    <img src="img/Benedict_Logo.png" alt="Benedict Logo">
+                </div>
+                <h1>Digitale Absenzenliste</h1>
+              </div>`;
+                return;
+            }
+            const isTeacher = state.role === 'teacher';
+            const name = isTeacher ? TEACHERS_DEMO.find(t => t.id === state.userId).name : (studentById(state.userId).vorname + ' ' + studentById(state.userId).nachname);
+            const roleLabel = isTeacher ? 'Lehrperson' : 'Schüler:in';
+            let bell = '';
+            if (!isTeacher) {
+                const list = notifications[state.userId];
+                const unread = list.filter(n => !n.read).length;
+                bell = `
+              <div class="bell-wrap">
+                <button class="bell" onclick="toggleNotif()">🔔 Benachrichtigungen ${unread > 0 ? `<span class="count">${unread}</span>` : ''}</button>
+                <div class="notif-panel ${state.notifOpen ? 'open' : ''}" id="notif-panel">
+                  ${list.length === 0 ? '<div class="empty">Keine Benachrichtigungen.</div>' :
+                        list.map(n => `<div class="notif-item"><div class="d">${n.date}</div>${esc(n.text)}</div>`).join('')}
+                </div>
+              </div>`;
+            }
+            h.innerHTML = `
+            <div class="brand">
+                <div class="logo-slot">
+                     <img src="img/Benedict_Logo.png" alt="Benedict Logo">
+                </div>
+            <div class="session-box">
+              ${bell}
+              <div class="who"><strong>${esc(name)}</strong>${roleLabel}</div>
+              <button class="btn secondary small" onclick="logout()">Abmelden</button>
+            </div>`;
+        }
+        function toggleNotif() {
+            state.notifOpen = !state.notifOpen;
+            notifications[state.userId].forEach(n => n.read = true);
+            renderHeader();
+        }
+
+        /* ================= LOGIN ================= */
+        function renderLogin() {
+            document.getElementById('app-main').innerHTML = `
+            <div class="login-wrap card">
+              <h2>Anmelden</h2>
+              <div class="field">
+                <label>Benutzername</label>
+                <input type="text" placeholder="vorname.nachname">
+              </div>
+              <div class="field">
+                <label>Passwort</label>
+                <input type="password" placeholder="••••••••">
+              </div>
+              <div class="note grey">Vorlagen-Hinweis: Das System erkennt Rolle und Person nach dem echten Login automatisch anhand der Zugangsdaten. Für diese Vorlage bitte einen Demo-Benutzer wählen:</div>
+              <div class="field">
+                <label>Demo-Benutzer</label>
+                <select id="demo-user">
+                  <option value="teacher:t1">R. Bäder — Lehrperson</option>
+                  <option value="student:s1">Lena Fischer — Schülerin</option>
+                  <option value="student:s2">Jonas Huber — Schüler</option>
+                  <option value="student:s3">Mia Steiner — Schülerin</option>
+                </select>
+              </div>
+              <button class="btn" onclick="login()">Anmelden</button>
+            </div>`;
+        }
+        function login() {
+            const val = document.getElementById('demo-user').value;
+            const [role, id] = val.split(':');
+            state.loggedIn = true; state.role = role; state.userId = id;
+            if (role === 'teacher') resetToTeacherHome(); else state.studentView = { level: 'home' };
+            render();
+        }
+        function logout() {
+            state = { loggedIn: false, role: null, userId: null, teacherTab: 'classes', teacherView: { level: 'classes' }, studentView: { level: 'home' }, notifOpen: false };
+            render();
+        }
+
+        /* ================= LEHRER: KLASSEN → SCHÜLER → DETAIL → ABSENZEN → FORMULAR ================= */
+        function crumb(items) {
+            return `<div class="breadcrumb">${items.map((it, i) => i < items.length - 1 ? `<a onclick="${it.action}">${it.label}</a> / ` : `<span>${it.label}</span>`).join('')}</div>`;
+        }
+
+        function renderTeacherClasses() {
+            const rows = classes.map(c => {
+                const studs = students.filter(s => s.classId === c.id);
+                const total = studs.reduce((sum, s) => sum + absencesOf(s.id).length, 0);
+                return `<tr class="row-clickable" onclick="openClass('${c.id}')">
+              <td>${c.name}</td><td>${studs.length}</td><td>${total}</td>
+              <td><button class="btn small secondary" onclick="event.stopPropagation();openClass('${c.id}')">Details</button></td>
+            </tr>`;
+            }).join('');
+            return `
+            <div class="card">
+              <h2>Meine Klassen</h2>
+              <table><thead><tr><th>Klasse</th><th>Anzahl Schüler</th><th>Total Absenzen</th><th></th></tr></thead>
+              <tbody>${rows}</tbody></table>
+            </div>`;
+        }
+        function openClass(classId) { state.teacherView = { level: 'students', classId }; render(); }
+
+        function renderTeacherStudents() {
+            const cl = classById(state.teacherView.classId);
+            const studs = students.filter(s => s.classId === cl.id);
+            const rows = studs.map(s => `
+            <tr class="row-clickable" onclick="openStudentDetail('${s.id}')">
+              <td>${s.vorname}</td><td>${s.nachname}</td><td>${cl.name}</td>
+              <td><span class="pill ${countColor(absencesOf(s.id).length)}">${absencesOf(s.id).length}</span></td>
+              <td><button class="btn small secondary" onclick="event.stopPropagation();openStudentDetail('${s.id}')">Details</button></td>
+            </tr>`).join('');
+            return `
+            ${crumb([{ label: 'Klassen', action: "resetTeacherClasses()" }, { label: cl.name }])}
+            <div class="card">
+              <h2>Schülerliste — ${cl.name}</h2>
+              <table><thead><tr><th>Vorname</th><th>Nachname</th><th>Stammklasse</th><th>Absenzen</th><th></th></tr></thead>
+              <tbody>${rows}</tbody></table>
+            </div>`;
+        }
+        function resetTeacherClasses() { state.teacherView = { level: 'classes' }; render(); }
+        function openStudentDetail(studentId) { state.teacherView.level = 'studentDetail'; state.teacherView.studentId = studentId; render(); }
+
+        function renderTeacherStudentDetail() {
+            const s = studentById(state.teacherView.studentId);
+            const cl = classById(s.classId);
+            return `
+            ${crumb([{ label: 'Klassen', action: "resetTeacherClasses()" }, { label: cl.name, action: `openClass('${cl.id}')` }, { label: s.vorname + ' ' + s.nachname }])}
+            <div class="card">
+              <h2>Schülerdetails</h2>
+              <div class="info-grid">
+                <div><span>Vorname</span><strong>${s.vorname}</strong></div>
+                <div><span>Nachname</span><strong>${s.nachname}</strong></div>
+                <div><span>Wohnadresse</span><strong>${s.adresse}</strong></div>
+                <div><span>Telefonnummer</span><strong>${s.telefon}</strong></div>
+                <div><span>E-Mail-Adresse</span><strong>${s.email}</strong></div>
+                <div><span>Stammklasse</span><strong>${cl.name}</strong></div>
+                <div><span>Total Zu-spät-Kommen</span><strong>${s.verspaetungen}</strong></div>
+                <div><span>Total Absenzen</span><strong>${absencesOf(s.id).length}</strong></div>
+              </div>
+              <button class="btn" onclick="openStudentAbsences('${s.id}')">Zur Absenzübersicht</button>
+            </div>`;
+        }
+        function openStudentAbsences(studentId) { state.teacherView.level = 'studentAbsences'; state.teacherView.studentId = studentId; render(); }
+
+        function renderTeacherStudentAbsences() {
+            const s = studentById(state.teacherView.studentId);
+            const cl = classById(s.classId);
+            const rows = absencesOf(s.id).map(a => `
+            <tr>
+              <td>${a.datum}</td><td>${a.lektionen}</td><td>${a.fach}</td><td>${tag(a.status)}</td>
+              <td>
+                <button class="btn small secondary" onclick="openAbsenceForm('edit','${s.id}','${a.id}')">Bearbeiten</button>
+                <button class="btn small secondary" onclick="deleteAbsence('${a.id}')">Löschen</button>
+              </td>
+            </tr>`).join('') || `<tr><td colspan="5" class="empty">Keine Absenzen erfasst.</td></tr>`;
+            return `
+            ${crumb([{ label: 'Klassen', action: "resetTeacherClasses()" }, { label: cl.name, action: `openClass('${cl.id}')` }, { label: s.vorname + ' ' + s.nachname, action: `openStudentDetail('${s.id}')` }, { label: 'Absenzen' }])}
+            <div class="card">
+              <div class="actions-row" style="justify-content:space-between;margin-top:0;margin-bottom:14px;">
+                <h2 style="margin:0;">Absenzübersicht — ${s.vorname} ${s.nachname}</h2>
+                <button class="btn small" onclick="openAbsenceForm('add','${s.id}')">+ Absenz hinzufügen</button>
+              </div>
+              <table><thead><tr><th>Datum</th><th>Lektionen / Von–Bis</th><th>Fach</th><th>Status</th><th></th></tr></thead>
+              <tbody>${rows}</tbody></table>
+            </div>`;
+        }
+        function deleteAbsence(absenceId) {
+            absences = absences.filter(a => a.id !== absenceId);
+            render();
+        }
+
+        function openAbsenceForm(mode, studentId, absenceId) {
+            state.teacherView.level = 'absenceForm'; state.teacherView.formMode = mode;
+            state.teacherView.studentId = studentId; state.teacherView.absenceId = absenceId || null;
+            render();
+        }
+        function renderAbsenceForm() {
+            const { formMode, studentId, absenceId } = state.teacherView;
+            const s = studentById(studentId); const cl = classById(s.classId);
+            const a = absenceId ? absenceById(absenceId) : null;
+            const subjectOptions = SUBJECTS.map(f => `<option ${a && a.fach === f ? 'selected' : ''}>${f}</option>`).join('');
+            const title = formMode === 'add' ? 'Absenz hinzufügen' : 'Absenz bearbeiten';
+            return `
+            ${crumb([{ label: 'Klassen', action: "resetTeacherClasses()" }, { label: cl.name, action: `openClass('${cl.id}')` }, { label: s.vorname + ' ' + s.nachname, action: `openStudentDetail('${s.id}')` }, { label: 'Absenzen', action: `openStudentAbsences('${s.id}')` }, { label: title }])}
+            <div class="card">
+              <h2>${title}</h2>
+              <div class="info-grid" style="margin-bottom:6px;">
+                <div><span>Schüler</span><strong>${s.vorname} ${s.nachname}</strong></div>
+                <div><span>Klasse</span><strong>${cl.name}</strong></div>
+              </div>
+              ${formMode === 'add' ? `
+                <div class="field-row">
+                  <div class="field"><label>Unterricht / Fach</label><select id="f-fach">${subjectOptions}</select></div>
+                  <div class="field"><label>Datum</label><input type="date" id="f-datum" value="2026-09-08"></div>
+                </div>
+                <div class="field-row">
+                  <div class="field"><label>Betroffene Lektionen / Von–Bis</label><input type="text" id="f-lekt" placeholder="z.B. 1–2" value="1–2"></div>
+                  <div class="field"><label>Status</label><select id="f-status"><option>Offen</option><option>Entschuldigt</option><option>Unentschuldigt</option></select></div>
+                </div>
+              ` : `
+                <div class="info-grid">
+                  <div><span>Fach</span><strong>${a.fach}</strong></div>
+                  <div><span>Datum</span><strong>${a.datum}</strong></div>
+                  <div><span>Lektionen / Von–Bis</span><strong>${a.lektionen}</strong></div>
+                </div>
+                <div class="field"><label>Status</label>
+                  <select id="f-status">
+                    <option ${a.status === 'Offen' ? 'selected' : ''}>Offen</option>
+                    <option ${a.status === 'Entschuldigt' ? 'selected' : ''}>Entschuldigt</option>
+                    <option ${a.status === 'Unentschuldigt' ? 'selected' : ''}>Unentschuldigt</option>
+                  </select>
+                </div>
+              `}
+              <div class="actions-row">
+                <button class="btn" onclick="saveAbsenceForm()">Speichern</button>
+                <button class="btn secondary" onclick="openStudentAbsences('${s.id}')">Abbrechen</button>
+                ${formMode === 'edit' ? `<button class="btn secondary" onclick="deleteAbsence('${a.id}');openStudentAbsences('${s.id}')">Absenz löschen</button>` : ``}
+              </div>
+            </div>`;
+        }
+        function saveAbsenceForm() {
+            const { formMode, studentId, absenceId } = state.teacherView;
+            if (formMode === 'add') {
+                absences.push({ id: nid('a'), studentId, datum: document.getElementById('f-datum').value, lektionen: document.getElementById('f-lekt').value, fach: document.getElementById('f-fach').value, status: document.getElementById('f-status').value });
+            } else {
+                const a = absenceById(absenceId);
+                a.status = document.getElementById('f-status').value;
+            }
+            openStudentAbsences(studentId);
+        }
+
+        /* ================= LEHRER: EINGEREICHTE ABSENZEN (Anträge) ================= */
+        function renderTeacherRequests() {
+            if (state.teacherView.level === 'requestDetail') {
+                const r = requests.find(x => x.id === state.teacherView.reqId);
+                const s = studentById(r.studentId); const cl = classById(s.classId);
+                return `
+              <div class="card">
+                <button class="btn ghost" onclick="state.teacherView={level:'list'};render()">‹ Zurück zur Liste</button>
+                <h2>Absenzmeldung — Details</h2>
+                <div class="info-grid">
+                  <div><span>Schülername</span><strong>${s.vorname} ${s.nachname}</strong></div>
+                  <div><span>Klasse</span><strong>${cl.name}</strong></div>
+                  <div><span>Datum</span><strong>${r.datum}</strong></div>
+                  <div><span>Lektionen</span><strong>${r.lektionen}</strong></div>
+                  <div><span>Fach</span><strong>${r.fach}</strong></div>
+                  <div><span>Grund / Kategorie</span><strong>${r.kategorie}</strong></div>
+                  <div style="grid-column:1/-1;"><span>Betreff</span><strong>${r.betreff}</strong></div>
+                  <div style="grid-column:1/-1;"><span>Begründung</span><strong>${esc(r.begruendung)}</strong></div>
+                </div>
+                <div><span style="font-size:12px;color:var(--muted);">Hochgeladene Dokumente</span>
+                  <ul class="filelist">${r.anlagen.length ? r.anlagen.map(f => `<li><a>${f}</a></li>`).join('') : '<li>Keine Anlagen</li>'}</ul>
+                </div>
+                ${r.status === 'Eingereicht' ? `
+                  <div class="actions-row">
+                    <button class="btn" onclick="resolveRequest('${r.id}', true)">Akzeptieren</button>
+                    <button class="btn secondary" onclick="toggleRejectBox('req')">Ablehnen</button>
+                  </div>
+                  <div id="reject-box-req" class="field" style="display:none;margin-top:12px;">
+                    <label>Ablehnungsgrund</label>
+                    <textarea id="reject-reason-req" rows="2"></textarea>
+                    <button class="btn small" style="margin-top:8px;" onclick="resolveRequest('${r.id}', false)">Ablehnung bestätigen</button>
+                  </div>
+                ` : `<div class="note ${r.status === 'Akzeptiert' ? '' : ''}">Status: ${tag(r.status)} ${r.ablehnungsgrund ? `— Grund: ${esc(r.ablehnungsgrund)}` : ''}</div>`}
+              </div>`;
+            }
+            const rows = requests.map(r => {
+                const s = studentById(r.studentId); const cl = classById(s.classId);
+                return `<tr class="row-clickable" onclick="state.teacherView={level:'requestDetail', reqId:'${r.id}'};render()">
+              <td>${s.vorname} ${s.nachname}</td><td>${cl.name}</td><td>${r.datum}</td><td>${r.lektionen}</td><td>${r.fach}</td>
+              <td>${r.kategorie}</td><td>${r.betreff}</td><td>${r.anlagen.length}</td><td>${tag(r.status)}</td>
+              <td><button class="btn small secondary" onclick="event.stopPropagation();state.teacherView={level:'requestDetail', reqId:'${r.id}'};render()">Details</button></td>
+            </tr>`;
+            }).join('') || `<tr><td colspan="10" class="empty">Keine eingereichten Absenzmeldungen.</td></tr>`;
+            return `
+            <div class="card">
+              <h2>Eingereichte Absenzen der Schüler</h2>
+              <table><thead><tr><th>Schüler</th><th>Klasse</th><th>Datum</th><th>Lektionen</th><th>Fach</th><th>Grund</th><th>Betreff</th><th>Anlagen</th><th>Status</th><th></th></tr></thead>
+              <tbody>${rows}</tbody></table>
+            </div>`;
+        }
+        function toggleRejectBox(kind) {
+            const box = document.getElementById('reject-box-' + kind);
+            box.style.display = box.style.display === 'none' ? 'block' : 'none';
+        }
+        function resolveRequest(reqId, accepted) {
+            const r = requests.find(x => x.id === reqId);
+            if (accepted) {
+                r.status = 'Akzeptiert';
+                absences.push({ id: nid('a'), studentId: r.studentId, datum: r.datum, lektionen: r.lektionen, fach: r.fach, status: 'Entschuldigt' });
+                notify(r.studentId, `Deine Absenzmeldung vom ${r.datum} (${r.fach}) wurde akzeptiert.`);
+            } else {
+                const reasonEl = document.getElementById('reject-reason-req');
+                r.ablehnungsgrund = reasonEl ? reasonEl.value : '';
+                r.status = 'Abgelehnt';
+                absences.push({ id: nid('a'), studentId: r.studentId, datum: r.datum, lektionen: r.lektionen, fach: r.fach, status: 'Unentschuldigt' });
+                notify(r.studentId, `Deine Absenzmeldung vom ${r.datum} (${r.fach}) wurde abgelehnt. Grund: ${r.ablehnungsgrund || '–'}`);
+            }
+            state.teacherView = { level: 'list' };
+            render();
+        }
+
+        /* ================= LEHRER: APPEALS ================= */
+        function renderTeacherAppeals() {
+            if (state.teacherView.level === 'appealDetail') {
+                const ap = appeals.find(x => x.id === state.teacherView.apId);
+                const s = studentById(ap.studentId); const cl = classById(s.classId); const a = absenceById(ap.absenceId);
+                return `
+              <div class="card">
+                <button class="btn ghost" onclick="state.teacherView={level:'list'};render()">‹ Zurück zur Liste</button>
+                <h2>Appeal — Details</h2>
+                <div class="info-grid">
+                  <div><span>Schüler</span><strong>${s.vorname} ${s.nachname}</strong></div>
+                  <div><span>Klasse</span><strong>${cl.name}</strong></div>
+                  <div><span>Betreffende Absenz</span><strong>${a.datum} — ${a.fach}</strong></div>
+                  <div><span>Aktueller Absenzstatus</span><strong>${tag(a.status)}</strong></div>
+                  <div style="grid-column:1/-1;"><span>Betreff</span><strong>${ap.betreff}</strong></div>
+                  <div style="grid-column:1/-1;"><span>Begründung</span><strong>${esc(ap.begruendung)}</strong></div>
+                </div>
+                <ul class="filelist">${ap.anlagen.length ? ap.anlagen.map(f => `<li><a>${f}</a></li>`).join('') : '<li>Keine Anlagen</li>'}</ul>
+                ${ap.status === 'Eingereicht' ? `
+                  <div class="actions-row">
+                    <button class="btn" onclick="resolveAppeal('${ap.id}', true)">Appeal akzeptieren</button>
+                    <button class="btn secondary" onclick="toggleRejectBox('ap')">Appeal ablehnen</button>
+                  </div>
+                  <div id="reject-box-ap" class="field" style="display:none;margin-top:12px;">
+                    <label>Begründung (optional)</label>
+                    <textarea id="reject-reason-ap" rows="2"></textarea>
+                    <button class="btn small" style="margin-top:8px;" onclick="resolveAppeal('${ap.id}', false)">Ablehnung bestätigen</button>
+                  </div>
+                ` : `<div class="note">Status: ${tag(ap.status)} ${ap.ablehnungsgrund ? `— Begründung: ${esc(ap.ablehnungsgrund)}` : ''}</div>`}
+              </div>`;
+            }
+            const rows = appeals.map(ap => {
+                const s = studentById(ap.studentId); const cl = classById(s.classId); const a = absenceById(ap.absenceId);
+                return `<tr class="row-clickable" onclick="state.teacherView={level:'appealDetail', apId:'${ap.id}'};render()">
+              <td>${s.vorname} ${s.nachname}</td><td>${cl.name}</td><td>${a.datum} — ${a.fach}</td><td>${tag(a.status)}</td>
+              <td>${ap.betreff}</td><td>${tag(ap.status)}</td>
+              <td><button class="btn small secondary" onclick="event.stopPropagation();state.teacherView={level:'appealDetail', apId:'${ap.id}'};render()">Details</button></td>
+            </tr>`;
+            }).join('') || `<tr><td colspan="7" class="empty">Keine offenen Appeals.</td></tr>`;
+            return `
+            <div class="card">
+              <h2>Appeals</h2>
+              <table><thead><tr><th>Schüler</th><th>Klasse</th><th>Betreffende Absenz</th><th>Absenzstatus</th><th>Betreff</th><th>Appeal-Status</th><th></th></tr></thead>
+              <tbody>${rows}</tbody></table>
+            </div>`;
+        }
+        function resolveAppeal(apId, accepted) {
+            const ap = appeals.find(x => x.id === apId);
+            const a = absenceById(ap.absenceId);
+            if (accepted) {
+                ap.status = 'Akzeptiert';
+                a.status = 'Entschuldigt';
+                notify(ap.studentId, `Dein Appeal zur Absenz vom ${a.datum} (${a.fach}) wurde akzeptiert. Status geändert zu "Entschuldigt".`);
+            } else {
+                const reasonEl = document.getElementById('reject-reason-ap');
+                ap.ablehnungsgrund = reasonEl ? reasonEl.value : '';
+                ap.status = 'Abgelehnt';
+                notify(ap.studentId, `Dein Appeal zur Absenz vom ${a.datum} (${a.fach}) wurde abgelehnt. ${ap.ablehnungsgrund ? 'Grund: ' + ap.ablehnungsgrund : ''}`);
+            }
+            state.teacherView = { level: 'list' };
+            render();
+        }
+
+        /* ================= TEACHER APP SHELL ================= */
+        function renderTeacherApp() {
+            const tab = state.teacherTab;
+            const tabsHtml = `
+            <div class="tabs">
+              <button class="${tab === 'classes' ? 'active' : ''}" onclick="switchTeacherTab('classes')">Klassen</button>
+              <button class="${tab === 'requests' ? 'active' : ''}" onclick="switchTeacherTab('requests')">Eingereichte Absenzen ${requests.filter(r => r.status === 'Eingereicht').length ? `(${requests.filter(r => r.status === 'Eingereicht').length})` : ''}</button>
+              <button class="${tab === 'appeals' ? 'active' : ''}" onclick="switchTeacherTab('appeals')">Appeals ${appeals.filter(a => a.status === 'Eingereicht').length ? `(${appeals.filter(a => a.status === 'Eingereicht').length})` : ''}</button>
+            </div>`;
+            let body = '';
+            if (tab === 'classes') {
+                const lvl = state.teacherView.level;
+                if (lvl === 'classes') body = renderTeacherClasses();
+                else if (lvl === 'students') body = renderTeacherStudents();
+                else if (lvl === 'studentDetail') body = renderTeacherStudentDetail();
+                else if (lvl === 'studentAbsences') body = renderTeacherStudentAbsences();
+                else if (lvl === 'absenceForm') body = renderAbsenceForm();
+            } else if (tab === 'requests') {
+                if (!state.teacherView.level || !['requestDetail', 'list'].includes(state.teacherView.level)) state.teacherView = { level: 'list' };
+                body = renderTeacherRequests();
+            } else if (tab === 'appeals') {
+                if (!state.teacherView.level || !['appealDetail', 'list'].includes(state.teacherView.level)) state.teacherView = { level: 'list' };
+                body = renderTeacherAppeals();
+            }
+            document.getElementById('app-main').innerHTML = tabsHtml + body;
+        }
+        function switchTeacherTab(tab) {
+            state.teacherTab = tab;
+            state.teacherView = tab === 'classes' ? { level: 'classes' } : { level: 'list' };
+            render();
+        }
+
+        /* ================= SCHÜLER ================= */
+        function renderStudentHome() {
+            const list = absencesOf(state.userId);
+            const rows = list.map(a => `
+            <tr>
+              <td>${a.datum}</td><td>${a.lektionen}</td><td>${a.fach}</td>
+              <td>${tag(a.status)}</td><td>${appealTag(a.id, state.userId)}</td>
+            </tr>`).join('') || `<tr><td colspan="5" class="empty">Keine Absenzen erfasst.</td></tr>`;
+            const pending = requestsOf(state.userId).filter(r => r.status === 'Eingereicht').length;
+            return `
+            <div class="card">
+              <div class="actions-row" style="justify-content:space-between;margin-top:0;margin-bottom:14px;">
+                <h2 style="margin:0;">Meine Absenzen</h2>
+                <div>
+                  <button class="btn small secondary" onclick="state.studentView={level:'report'};render()">Absenz melden</button>
+                  <button class="btn small" onclick="state.studentView={level:'appeal'};render()">Appeal einreichen</button>
+                </div>
+              </div>
+              <table><thead><tr><th>Datum</th><th>Anzahl Lektionen</th><th>Fach</th><th>Status</th><th>Appeal-Status</th></tr></thead>
+              <tbody>${rows}</tbody></table>
+            </div>
+            ${pending > 0 ? `<div class="note grey">${pending} eingereichte Absenzmeldung(en) werden derzeit von der Lehrperson geprüft.</div>` : ''}
+          `;
+        }
+
+        function renderReportForm() {
+            const s = studentById(state.userId); const cl = classById(s.classId);
+            const subjectOptions = SUBJECTS.map(f => `<option>${f}</option>`).join('');
+            return `
+            <div class="card">
+              <button class="btn ghost" onclick="state.studentView={level:'home'};render()">‹ Zurück</button>
+              <h2>Absenz melden</h2>
+              <div class="field-row">
+                <div class="field"><label>Vorname</label><input value="${s.vorname}" readonly></div>
+                <div class="field"><label>Nachname</label><input value="${s.nachname}" readonly></div>
+                <div class="field"><label>Stammklasse</label><input value="${cl.name}" readonly></div>
+              </div>
+              <div class="field-row">
+                <div class="field"><label>Datum</label><input type="date" id="rf-datum" value="2026-09-15"></div>
+                <div class="field"><label>Unterricht / Fach</label><select id="rf-fach">${subjectOptions}</select></div>
+                <div class="field"><label>Betroffene Lektionen / Von–Bis</label><input type="text" id="rf-lekt" placeholder="z.B. 1–4" value="1–4"></div>
+              </div>
+              <div class="field-row">
+                <div class="field"><label>Grund / Kategorie</label>
+                  <select id="rf-kategorie" onchange="onCategoryChange()">
+                    <option>Krank</option><option>Arzttermin</option><option>Andere</option>
+                  </select>
+                </div>
+                <div class="field"><label>Betreff</label><input type="text" id="rf-betreff" placeholder="Kurze Zusammenfassung"></div>
+              </div>
+              <div class="field"><label>Begründung</label><textarea id="rf-begruendung" rows="3" placeholder="Nähere Erklärung ..."></textarea></div>
+              <div class="field"><label>Dokumente / Anlagen</label><input type="file" id="rf-file" multiple></div>
+              <div class="note grey" id="rf-note">Bei „Krank" ist eine Meldung auch ohne sofort vorhandenes Arztzeugnis möglich — dieses kann später nachgereicht werden.</div>
+              <button class="btn" onclick="submitReport()">Absenzmeldung einreichen</button>
+            </div>`;
+        }
+        function onCategoryChange() {
+            const cat = document.getElementById('rf-kategorie').value;
+            document.getElementById('rf-note').style.display = cat === 'Krank' ? 'block' : 'none';
+        }
+        function submitReport() {
+            const s = studentById(state.userId);
+            const files = document.getElementById('rf-file').files;
+            requests.push({
+                id: nid('r'), studentId: s.id,
+                datum: document.getElementById('rf-datum').value,
+                lektionen: document.getElementById('rf-lekt').value,
+                fach: document.getElementById('rf-fach').value,
+                kategorie: document.getElementById('rf-kategorie').value,
+                betreff: document.getElementById('rf-betreff').value || '(kein Betreff)',
+                begruendung: document.getElementById('rf-begruendung').value,
+                anlagen: Array.from(files).map(f => f.name),
+                status: 'Eingereicht', ablehnungsgrund: null
+            });
+            state.studentView = { level: 'home' };
+            render();
+        }
+
+        function renderAppealForm() {
+            const s = studentById(state.userId); const cl = classById(s.classId);
+            const myAbsences = absencesOf(s.id);
+            const options = myAbsences.map(a => {
+                const already = appeals.some(ap => ap.absenceId === a.id && ap.status !== 'Abgelehnt');
+                return `<option value="${a.id}" ${already ? 'disabled' : ''}>${a.datum} — ${a.fach} — ${a.status}${already ? ' (bereits eingereicht)' : ''}</option>`;
+            }).join('');
+            return `
+            <div class="card">
+              <button class="btn ghost" onclick="state.studentView={level:'home'};render()">‹ Zurück</button>
+              <h2>Appeal einreichen</h2>
+              <div class="field">
+                <label>Absenz auswählen</label>
+                <select id="af-absence" onchange="renderAppealFixedFields()">${options}</select>
+              </div>
+              <div id="af-fixed"></div>
+              <div class="field"><label>Betreff</label><input type="text" id="af-betreff" placeholder="Kurze Zusammenfassung"></div>
+              <div class="field"><label>Begründung</label><textarea id="af-begruendung" rows="3" placeholder="Warum sollte diese Absenz überprüft werden?"></textarea></div>
+              <div class="field"><label>Dokumente / Anlagen</label><input type="file" id="af-file" multiple></div>
+              <button class="btn" onclick="submitAppeal()">Appeal absenden</button>
+            </div>`;
+        }
+        function renderAppealFixedFields() {
+            const s = studentById(state.userId); const cl = classById(s.classId);
+            const sel = document.getElementById('af-absence');
+            const a = absenceById(sel.value);
+            document.getElementById('af-fixed').innerHTML = a ? `
+            <div class="info-grid">
+              <div><span>Name</span><strong>${s.vorname} ${s.nachname}</strong></div>
+              <div><span>Klasse</span><strong>${cl.name}</strong></div>
+              <div><span>Datum</span><strong>${a.datum}</strong></div>
+              <div><span>Fach</span><strong>${a.fach}</strong></div>
+              <div><span>Lektionen</span><strong>${a.lektionen}</strong></div>
+              <div><span>Aktueller Status</span><strong>${tag(a.status)}</strong></div>
+            </div>` : '<div class="empty">Keine anfechtbare Absenz verfügbar.</div>';
+        }
+        function submitAppeal() {
+            const absenceId = document.getElementById('af-absence').value;
+            if (!absenceId) { return; }
+            const files = document.getElementById('af-file').files;
+            appeals.push({
+                id: nid('ap'), studentId: state.userId, absenceId,
+                betreff: document.getElementById('af-betreff').value || '(kein Betreff)',
+                begruendung: document.getElementById('af-begruendung').value,
+                anlagen: Array.from(files).map(f => f.name),
+                status: 'Eingereicht', ablehnungsgrund: null
+            });
+            state.studentView = { level: 'home' };
+            render();
+        }
+
+        function renderStudentApp() {
+            const lvl = state.studentView.level;
+            let body = '';
+            if (lvl === 'home') body = renderStudentHome();
+            else if (lvl === 'report') body = renderReportForm();
+            else if (lvl === 'appeal') body = renderAppealForm();
+            document.getElementById('app-main').innerHTML = body;
+            if (lvl === 'appeal') renderAppealFixedFields();
+        }
+
+        /* ================= MASTER RENDER ================= */
+        function render() {
+            renderHeader();
+            if (!state.loggedIn) { renderLogin(); return; }
+            if (state.role === 'teacher') renderTeacherApp();
+            else renderStudentApp();
+        }
+        render();
+    </script>
+</body>
+</html>
